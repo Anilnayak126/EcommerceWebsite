@@ -8,6 +8,7 @@ import { DetailsProduct } from '../../actions/productsActions';
 import { useDispatch, useSelector } from 'react-redux';
 import ItemLoader from '../loader/ItemLoader';
 import { addToCart } from '../../actions/cartActions';
+import { buildMediaUrl } from '../../utils/api';
 
 export default function AddtoCart() {
   const { id } = useParams();
@@ -55,7 +56,7 @@ export default function AddtoCart() {
               </span>
             )}
             <img
-              src={`http://127.0.0.1:8000${product.image}`}
+              src={buildMediaUrl(product.image)}
               alt={product.productName}
               className="img-fluid product-image"
             />

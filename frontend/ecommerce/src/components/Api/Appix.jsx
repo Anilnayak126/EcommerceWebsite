@@ -8,6 +8,7 @@ import Rating from '../loader/Ratings';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '../style/crards.css';
 import Pagination from "../screens/Pagination";
+import { buildMediaUrl } from "../../utils/api";
 
 
 
@@ -54,7 +55,7 @@ const ProductListScreen = () => {
                             )}
                             <div className="card-img-wrapper">
                                 <img 
-                                    src={`http://127.0.0.1:8000${product.image}`} 
+                                    src={buildMediaUrl(product.image)} 
                                     alt={product.productName} 
                                     className="card-img-top img-fluid " 
                                     loading="lazy"

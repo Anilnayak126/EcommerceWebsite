@@ -7,12 +7,13 @@ import {
   PRODUCT_DETAILS_REQUEST,
   PRODUCT_DETAILS_SUCCESS 
 } from '../constants/ProductConstants';
+import { buildApiUrl } from '../utils/api';
 
 
 export const listProducts = (page = 1, pageSize = 10) => async (dispatch) => {
   try {
       dispatch({ type: PRODUCT_LIST_REQUEST });
-      const { data } = await axios.get(`http://127.0.0.1:8000/api/product/?page=${page}&page_size=${pageSize}`);
+      const { data } = await axios.get(buildApiUrl(`/api/product/?page=${page}&page_size=${pageSize}`));
       console.log(data);
       
       dispatch({ type: PRODUCT_LIST_SUCCESS, payload: data });
@@ -27,7 +28,7 @@ export const DetailsProduct = (id) => async (dispatch) => {
   try {
     dispatch({ type: PRODUCT_DETAILS_REQUEST });
 
-    const { data } = await axios.get(`http://127.0.0.1:8000/api/s_product/${id}`);
+    const { data } = await axios.get(buildApiUrl(`/api/s_product/${id}`));
 
     dispatch({
       type: PRODUCT_DETAILS_SUCCESS,

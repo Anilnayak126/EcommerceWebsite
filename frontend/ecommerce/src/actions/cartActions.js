@@ -12,6 +12,7 @@ import {
     CART_REMOVE_ITEM_FAIL,
     CART_CLEAR_ITEMS
 } from '../constants/cartConstants';
+import { buildApiUrl } from '../utils/api';
 
 // Action to list cart items
 export const listCartItems = () => async (dispatch, getState) => {
@@ -30,7 +31,7 @@ export const listCartItems = () => async (dispatch, getState) => {
         };
         console.log("Token:", userInfo.token);  
         
-        const { data } = await axios.get('http://127.0.0.1:8000/cart/carItems/', config);
+        const { data } = await axios.get(buildApiUrl('/cart/carItems/'), config);
         console.log("log",data);
         
         dispatch({ type: CART_LIST_SUCCESS, payload: data });
@@ -52,7 +53,7 @@ export const addToCart = (productId, quantity) => async (dispatch, getState) => 
                 Authorization: `Bearer ${userInfo.token}`,
             },
         };
-        const { data } = await axios.post('http://127.0.0.1:8000/cart/add/', { product_id: productId, quantity }, config);
+        const { data } = await axios.post(buildApiUrl('/cart/add/'), { product_id: productId, quantity }, config);
         dispatch(listCartItems());
         dispatch({ type: CART_ADD_ITEM_SUCCESS, payload: data });
 
@@ -74,7 +75,7 @@ export const removeFromCart = (id) => async (dispatch, getState) => {
                 Authorization: `Bearer ${userInfo.token}`,
             },
         };
-        await axios.delete(`http://127.0.0.1:8000/cart/remove/${id}/`, config);
+        await axios.delete(buildApiUrl(`/cart/remove/${id}/`), config);
         dispatch({ type: CART_REMOVE_ITEM_SUCCESS, payload: id });
 
        

@@ -6,6 +6,7 @@ import { initiatePayPalPayment } from '../../actions/paymentActions'; // Import 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '../style/cart.css';
 import { Link, useNavigate } from 'react-router-dom';
+import { buildMediaUrl } from '../../utils/api';
 
 const CartScreen = () => {
     const dispatch = useDispatch();
@@ -55,7 +56,7 @@ const CartScreen = () => {
                         {cartItems.map((item, index) => (
                             <li key={item.id} className="list-group-item d-flex align-items-center cart-item">
                                 <img 
-                                    src={`http://127.0.0.1:8000${item.product_image}`} 
+                                    src={buildMediaUrl(item.product_image)} 
                                     alt={item.product_name} 
                                     className="cart-item-image"
                                     loading="lazy"
