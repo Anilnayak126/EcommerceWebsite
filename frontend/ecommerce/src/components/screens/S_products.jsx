@@ -7,6 +7,7 @@ import { useParams } from 'react-router';
 import { DetailsProduct } from '../../actions/productsActions';
 import { useDispatch, useSelector } from 'react-redux';
 import ItemLoader from '../loader/ItemLoader';
+import { buildMediaUrl } from '../../utils/api';
 
 export default function S_products() {
   const { id } = useParams();
@@ -33,7 +34,7 @@ export default function S_products() {
               </span>
             )}
             <img
-              src={`http://127.0.0.1:8000${product.image}`}
+              src={buildMediaUrl(product.image)}
               alt={product.productName}
               className="img-fluid product-image"
             />

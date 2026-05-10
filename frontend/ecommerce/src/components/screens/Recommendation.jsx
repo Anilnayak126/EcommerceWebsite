@@ -3,6 +3,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { listOfferProducts } from '../../actions/Offerproducts';
+import { buildMediaUrl } from '../../utils/api';
 
 const RecommendedProducts = () => {
   const dispatch = useDispatch();
@@ -42,7 +43,7 @@ const RecommendedProducts = () => {
                   }}
                 />
                 <img
-                  src={`http://127.0.0.1:8000${product.image}`}
+                  src={buildMediaUrl(product.image)}
                   className="card-img-top"
                   alt={product.name}
                   style={{ objectFit: 'cover', height: '200px' }}

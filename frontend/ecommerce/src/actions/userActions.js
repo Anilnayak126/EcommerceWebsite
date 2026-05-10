@@ -9,6 +9,7 @@ import {
     USER_LOGOUT
  } from '../constants/UserConstants';
 import { clearCart, listCartItems } from './cartActions';
+import { buildApiUrl } from '../utils/api';
 
 
 export const Signup = (fname, lname, email, password) => async (dispatch) => {
@@ -16,7 +17,7 @@ export const Signup = (fname, lname, email, password) => async (dispatch) => {
         dispatch({ type: USER_REGISTER_REQUEST });
         const config = { headers: { 'Content-type': 'application/json' } };
 
-        const { data } = await axios.post('http://127.0.0.1:8000/api/users/register/', {
+        const { data } = await axios.post(buildApiUrl('/api/users/register/'), {
             fname,
             lname,
             email,
@@ -47,7 +48,7 @@ export const Login = (email, password) => async (dispatch) => {
         dispatch({ type: USER_LOGIN_REQUEST });
         const config = { headers: { 'Content-type': 'application/json' } };
 
-        const { data } = await axios.post('http://127.0.0.1:8000/api/users/login/', {
+        const { data } = await axios.post(buildApiUrl('/api/users/login/'), {
             username: email, 
             password
         }, config);
