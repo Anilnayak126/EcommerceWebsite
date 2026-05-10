@@ -1,7 +1,6 @@
 // src/store.js
-import { createStore, combineReducers, applyMiddleware } from 'redux';
+import { createStore, combineReducers, applyMiddleware, compose } from 'redux';
 import {thunk} from 'redux-thunk';
-import { composeWithDevTools } from 'redux-devtools-extension';
 import { productListReducers, productDetailsReducers } from './reducers/productReducers';
 import { userLoginReducers, userSignupReducers } from './reducers/userReducer';
 import { cartReducer } from './reducers/cartReducers'; // Import cart reducer
@@ -27,6 +26,17 @@ const reducer = combineReducers({
 });
 
 const middleware = [thunk];
-const store = createStore(reducer, initialState, composeWithDevTools(applyMiddleware(...middleware)));
+const composeEnhancers =
+    import.meta.env.DEV &&
+    typeof window !== 'undefined' &&
+    window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
+        ? window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
+        : compose;
+
+const store = createStore(
+    reducer,
+    initialState,
+    composeEnhancers(applyMiddleware(...middleware))
+);
 
 export default store;

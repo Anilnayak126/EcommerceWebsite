@@ -1,0 +1,14 @@
+# Local environment files
+.env
+backend/.env
+frontend/.env
+frontend/ecommerce/.env
+
+# Commit-safe environment templates
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Local artifacts
+.npm-cache/
+backend/db.sqlite3
